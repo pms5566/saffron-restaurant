@@ -1,0 +1,2542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Saffron — The Grand Dining Experience at The Grand Spice Hotel, Bandra West, Mumbai. Indulge in award-winning fine dining, curated beverages, and celebrations.">
+  <title>Saffron — The Grand Dining Experience | The Grand Spice Hotel, Mumbai</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================
+       1. DESIGN SYSTEM & ROOT VARIABLES
+       ========================================== */
+    :root {
+      --gold: #A58133;
+      --gold-hover: #8F6E29;
+      --champagne: #FAF6EE;
+      --black: #0D0D0D;
+      --burgundy: #A58133;
+      --burgundy-hover: #8F6E29;
+      --dark-gray: #111111;
+      --light-gray: #F5F5F5;
+      --border-color: rgba(165, 129, 51, 0.15);
+      --font-serif: 'Cormorant Garamond', serif;
+      --font-sans: 'Raleway', sans-serif;
+      --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* ==========================================
+       2. GENERAL STYLES & RESET
+       ========================================== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      background-color: #ffffff;
+      color: #222222;
+      font-family: var(--font-sans);
+    }
+
+    body {
+      overflow-x: hidden;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      outline: none;
+      border-radius: 0; /* Taj sharp corners */
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 3rem;
+      font-weight: 600;
+      color: #111111;
+      text-align: center;
+      margin-bottom: 1rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .section-subtitle {
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--gold);
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      margin-bottom: 3rem;
+      display: block;
+    }
+
+    /* Scroll animations */
+    .fade-in-section {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .fade-in-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================
+       3. TOP BAR & STICKY NAVBAR
+       ========================================== */
+    .top-bar {
+      background-color: var(--black);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0.5rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      letter-spacing: 1.5px;
+      font-weight: 400;
+      position: relative;
+      z-index: 1001;
+    }
+
+    .top-bar-contact {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .top-bar-contact a {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--champagne);
+      opacity: 0.9;
+    }
+
+    .top-bar-contact a:hover {
+      color: var(--gold);
+      opacity: 1;
+    }
+
+    .top-bar-timings {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .main-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: #0d0d0d;
+      border-bottom: 1px solid rgba(165, 129, 51, 0.2);
+      transition: background-color 0.4s ease, border-color 0.4s ease;
+    }
+
+    .main-header.scrolled {
+      background-color: #0d0d0d;
+      border-bottom: 1px solid var(--gold);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 1.2rem 2rem;
+    }
+
+    .nav-logo {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .nav-logo .hotel-name {
+      font-family: var(--font-sans);
+      font-size: 0.65rem;
+      letter-spacing: 3px;
+      color: var(--gold);
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .nav-logo .restaurant-name {
+      font-family: var(--font-serif);
+      font-size: 1.8rem;
+      letter-spacing: 1px;
+      font-weight: 700;
+      color: var(--champagne);
+      line-height: 1;
+      transition: color 0.4s ease;
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+    }
+
+    .nav-link {
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--champagne);
+      position: relative;
+      padding: 0.5rem 0;
+      transition: color 0.4s ease;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background-color: var(--gold);
+      transition: var(--transition);
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--gold);
+    }
+
+    .nav-btn {
+      display: inline-block;
+      padding: 0.75rem 1.8rem;
+      border: 1px solid var(--gold);
+      background-color: transparent;
+      color: var(--gold);
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      transition: var(--transition);
+      cursor: pointer;
+      border-radius: 0; /* Taj sharp corners */
+    }
+
+    .nav-btn:hover {
+      background-color: var(--gold);
+      color: #ffffff;
+    }
+
+    /* Mobile Hamburger Menu */
+    .hamburger {
+      display: none;
+      cursor: pointer;
+      background: none;
+      border: none;
+      z-index: 1010;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 25px;
+      height: 2px;
+      background-color: var(--champagne);
+      margin: 5px 0;
+      transition: var(--transition);
+    }
+
+    /* Mobile Menu Active state classes */
+    .hamburger.active span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+    .hamburger.active span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* ==========================================
+       4. HERO SECTION (PARALLAX EFFECT)
+       ========================================== */
+    .hero {
+      position: relative;
+      height: calc(100vh - 120px);
+      min-height: 600px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero-parallax-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: linear-gradient(rgba(13, 13, 13, 0.75), rgba(13, 13, 13, 0.75)), url('assets/hero_background.png');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      z-index: -1;
+    }
+
+    .hero-content {
+      max-width: 900px;
+      padding: 0 2rem;
+      z-index: 2;
+    }
+
+    .hero-hotel-logo {
+      font-size: 0.9rem;
+      letter-spacing: 6px;
+      color: var(--gold);
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      position: relative;
+      display: inline-block;
+      padding-bottom: 0.5rem;
+    }
+
+    .hero-hotel-logo::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 25%;
+      width: 50%;
+      height: 1px;
+      background-color: var(--gold);
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: 5.5rem;
+      font-weight: 300;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+      letter-spacing: 2px;
+      text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+      color: var(--champagne);
+    }
+
+    .hero-title span {
+      display: block;
+      font-size: 1.8rem;
+      font-family: var(--font-sans);
+      font-weight: 400;
+      letter-spacing: 8px;
+      color: var(--gold);
+      margin-top: 1rem;
+      text-transform: uppercase;
+    }
+
+    .hero-tagline {
+      font-size: 1.3rem;
+      font-family: var(--font-serif);
+      font-style: italic;
+      letter-spacing: 2px;
+      margin-bottom: 3rem;
+      color: var(--champagne);
+      opacity: 0.9;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 1rem 2.2rem;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      transition: var(--transition);
+      cursor: pointer;
+      border: 1px solid transparent;
+      border-radius: 0; /* Taj sharp corners */
+    }
+
+    .btn-gold {
+      background-color: var(--gold);
+      color: var(--black);
+    }
+
+    .btn-gold:hover {
+      background-color: var(--gold-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--champagne);
+      background-color: transparent;
+      color: var(--champagne);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      background-color: rgba(201, 168, 76, 0.05);
+      transform: translateY(-2px);
+    }
+
+    /* Scroll Indicator */
+    .scroll-indicator {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      opacity: 0.7;
+      animation: pulse 2s infinite;
+    }
+
+    .scroll-indicator span {
+      font-size: 0.75rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--champagne);
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 40px;
+      background-color: var(--gold);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .scroll-line::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 50%;
+      background-color: var(--champagne);
+      animation: scrollAnim 2s infinite ease-in-out;
+    }
+
+    @keyframes scrollAnim {
+      0% { transform: translateY(-100%); }
+      100% { transform: translateY(200%); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; }
+    }
+
+    /* ==========================================
+       5. EXPERIENCE BANNER
+       ========================================== */
+    .experience-banner {
+      background-color: #fcfbf9;
+      padding: 5rem 2rem;
+      border-bottom: 1px solid #e5e5e5;
+    }
+
+    .experience-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3rem;
+    }
+
+    .exp-card {
+      text-align: center;
+      padding: 2.5rem 2rem;
+      border: 1px solid #e5e5e5;
+      background-color: #ffffff;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .exp-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background-color: var(--gold);
+      transform: scaleX(0);
+      transition: var(--transition);
+      transform-origin: center;
+    }
+
+    .exp-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .exp-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    }
+
+    .exp-icon {
+      margin-bottom: 1.5rem;
+      color: var(--gold);
+      display: flex;
+      justify-content: center;
+    }
+
+    .exp-icon svg {
+      width: 50px;
+      height: 50px;
+      fill: currentColor;
+    }
+
+    .exp-title {
+      font-family: var(--font-serif);
+      font-size: 1.6rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: #111111;
+    }
+
+    .exp-desc {
+      font-size: 0.9rem;
+      color: #444444;
+      font-weight: 300;
+    }
+
+    /* ==========================================
+       6. ABOUT THE RESTAURANT
+       ========================================== */
+    .about {
+      padding: 8rem 2rem;
+      background-color: #ffffff;
+    }
+
+    .about-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .about-story {
+      padding-right: 2rem;
+    }
+
+    .about-tag {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .about-story-title {
+      font-family: var(--font-serif);
+      font-size: 3.5rem;
+      font-weight: 600;
+      line-height: 1.2;
+      margin-bottom: 2rem;
+      color: #111111;
+    }
+
+    .about-divider {
+      width: 80px;
+      height: 2px;
+      background-color: var(--gold);
+      margin-bottom: 2rem;
+    }
+
+    .about-p {
+      font-size: 1rem;
+      margin-bottom: 1.5rem;
+      color: #333333;
+      font-weight: 300;
+      text-align: justify;
+    }
+
+    .about-p.highlight {
+      font-size: 1.15rem;
+      font-family: var(--font-serif);
+      color: var(--gold);
+      font-style: italic;
+      line-height: 1.8;
+      border-left: 2px solid var(--gold);
+      padding-left: 1.5rem;
+    }
+
+    .about-img-wrapper {
+      position: relative;
+    }
+
+    .about-img {
+      border: 1px solid #e5e5e5;
+      padding: 15px;
+      background-color: #fcfbf9;
+      transition: var(--transition);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.03);
+    }
+
+    .about-img img {
+      width: 100%;
+      height: 450px;
+      object-fit: cover;
+      transition: var(--transition);
+    }
+
+    .about-img-wrapper:hover .about-img img {
+      transform: scale(1.02);
+    }
+
+    .about-img-wrapper::after {
+      content: '';
+      position: absolute;
+      top: -20px;
+      right: -20px;
+      width: 150px;
+      height: 150px;
+      border-top: 2px solid var(--gold);
+      border-right: 2px solid var(--gold);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* ==========================================
+       7. MENU SECTION (TAB-BASED)
+       ========================================== */
+    .menu-section {
+      background-color: var(--champagne);
+      color: var(--black);
+      padding: 8rem 2rem;
+    }
+
+    .menu-section .section-title {
+      color: var(--black);
+    }
+
+    .menu-section .section-subtitle {
+      color: var(--burgundy);
+    }
+
+    .menu-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-bottom: 4rem;
+      flex-wrap: wrap;
+    }
+
+    .menu-tab {
+      background: none;
+      border: none;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: rgba(13, 13, 13, 0.6);
+      padding: 0.75rem 1.5rem;
+      cursor: pointer;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .menu-tab::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background-color: var(--burgundy);
+      transition: var(--transition);
+      transform: translateX(-50%);
+    }
+
+    .menu-tab.active {
+      color: var(--burgundy);
+    }
+
+    .menu-tab.active::after {
+      width: 60%;
+    }
+
+    .menu-tab:hover {
+      color: var(--burgundy);
+    }
+
+    .menu-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative;
+      min-height: 400px;
+    }
+
+    .menu-pane {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 3.5rem;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease, visibility 0.6s;
+    }
+
+    .menu-pane.active {
+      position: relative;
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .menu-item {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-bottom: 2rem;
+      border-bottom: 1px dashed rgba(13, 13, 13, 0.15);
+      transition: var(--transition);
+    }
+
+    .menu-item:hover {
+      border-bottom-color: var(--burgundy);
+    }
+
+    .menu-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.75rem;
+    }
+
+    .menu-item-name-box {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .menu-item-name {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--black);
+    }
+
+    .chef-badge {
+      font-family: var(--font-sans);
+      font-size: 0.65rem;
+      font-weight: 700;
+      background-color: var(--gold);
+      color: var(--champagne);
+      padding: 0.2rem 0.6rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      border-radius: 2px;
+      box-shadow: none;
+    }
+
+    .menu-item-price {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--burgundy);
+    }
+
+    .menu-item-desc {
+      font-size: 0.9rem;
+      color: #555555;
+      font-weight: 400;
+      line-height: 1.6;
+    }
+
+    /* ==========================================
+       8. PRIVATE DINING & EVENTS
+       ========================================== */
+    .private-events {
+      padding: 8rem 2rem;
+      background-image: linear-gradient(rgba(13, 13, 13, 0.85), rgba(13, 13, 13, 0.85)), url('assets/private_dining.png');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      text-align: center;
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+      color: var(--champagne);
+    }
+
+    .private-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .private-title {
+      font-family: var(--font-serif);
+      font-size: 3.5rem;
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+    }
+
+    .private-p {
+      font-size: 1.1rem;
+      font-weight: 300;
+      line-height: 1.8;
+      margin-bottom: 3.5rem;
+      color: var(--champagne);
+      opacity: 0.9;
+    }
+
+    .whatsapp-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      background-color: #25D366;
+      color: #fff;
+      padding: 1.1rem 2.5rem;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      border-radius: 0; /* Taj sharp corners */
+      box-shadow: 0 10px 20px rgba(37, 211, 102, 0.1);
+      transition: var(--transition);
+    }
+
+    .whatsapp-btn:hover {
+      background-color: #20BA5A;
+      transform: translateY(-2px);
+      box-shadow: 0 15px 25px rgba(37, 211, 102, 0.3);
+    }
+
+    .whatsapp-btn svg {
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
+    }
+
+    /* ==========================================
+       9. GALLERY (MASONRY CSS GRID)
+       ========================================== */
+    .gallery {
+      padding: 8rem 2rem;
+      background-color: #ffffff;
+    }
+
+    .gallery-grid {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-auto-rows: 250px;
+      gap: 1.5rem;
+    }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid #e5e5e5;
+      cursor: pointer;
+    }
+
+    /* Masonry span structure */
+    .gallery-item.span-h2 {
+      grid-column: span 2;
+    }
+
+    .gallery-item.span-v2 {
+      grid-row: span 2;
+    }
+
+    .gallery-item.span-both {
+      grid-column: span 2;
+      grid-row: span 2;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s ease;
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(13, 13, 13, 0.85);
+      border: 2px solid var(--gold);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      transition: var(--transition);
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .gallery-item:hover .gallery-overlay {
+      opacity: 1;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.1);
+    }
+
+    .gallery-item-title {
+      font-family: var(--font-serif);
+      font-size: 1.8rem;
+      font-weight: 500;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+      transform: translateY(15px);
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .gallery-item-category {
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--champagne);
+      opacity: 0.8;
+      transform: translateY(15px);
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.1s;
+    }
+
+    .gallery-item:hover .gallery-item-title,
+    .gallery-item:hover .gallery-item-category {
+      transform: translateY(0);
+    }
+
+    /* ==========================================
+       10. CHEF'S TABLE
+       ========================================== */
+    .chef-table {
+      background-color: #fcfbf9;
+      padding: 8rem 2rem;
+      border-top: 1px solid #e5e5e5;
+      border-bottom: 1px solid #e5e5e5;
+    }
+
+    .chef-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 6rem;
+      align-items: center;
+    }
+
+    .chef-img-wrapper {
+      position: relative;
+    }
+
+    .chef-img {
+      border: 1px solid #e5e5e5;
+      padding: 15px;
+      background-color: #ffffff;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.03);
+    }
+
+    .chef-img img {
+      width: 100%;
+      height: 550px;
+      object-fit: cover;
+    }
+
+    .chef-img-wrapper::after {
+      content: '';
+      position: absolute;
+      bottom: -20px;
+      left: -20px;
+      width: 150px;
+      height: 150px;
+      border-bottom: 2px solid var(--gold);
+      border-left: 2px solid var(--gold);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .chef-info {
+      padding-left: 2rem;
+    }
+
+    .chef-designation {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    .chef-name {
+      font-family: var(--font-serif);
+      font-size: 3.5rem;
+      font-weight: 600;
+      color: #111111;
+      margin-bottom: 2rem;
+      line-height: 1.2;
+    }
+
+    .chef-quote {
+      font-family: var(--font-serif);
+      font-size: 1.8rem;
+      line-height: 1.6;
+      font-style: italic;
+      color: #333333;
+      margin-bottom: 2.5rem;
+      position: relative;
+      padding-left: 2rem;
+    }
+
+    .chef-quote::before {
+      content: '“';
+      position: absolute;
+      left: -0.5rem;
+      top: -1.5rem;
+      font-size: 6rem;
+      color: var(--gold);
+      opacity: 0.3;
+      font-family: var(--font-serif);
+    }
+
+    .chef-p {
+      font-size: 1rem;
+      margin-bottom: 1.5rem;
+      color: #444444;
+      font-weight: 300;
+      text-align: justify;
+    }
+
+    .chef-signature {
+      font-family: var(--font-serif);
+      font-size: 2.2rem;
+      color: var(--gold);
+      margin-top: 3rem;
+      font-style: italic;
+    }
+
+    /* ==========================================
+       11. RESERVATIONS
+       ========================================== */
+    .reservations {
+      padding: 8rem 2rem;
+      background-color: #ffffff;
+    }
+
+    .res-wrapper {
+      max-width: 1000px;
+      margin: 0 auto;
+      border: 1px solid #e5e5e5;
+      background-color: #fcfbf9;
+      padding: 4.5rem;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.02);
+      position: relative;
+    }
+
+    .res-wrapper::before {
+      content: '';
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      border: 1px solid rgba(165, 129, 51, 0.05);
+      pointer-events: none;
+    }
+
+    .res-form {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .form-group.full-width {
+      grid-column: span 2;
+    }
+
+    .form-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2.5px;
+      color: var(--gold);
+    }
+
+    .form-input, .form-select, .form-textarea {
+      background-color: transparent;
+      border: none;
+      border-bottom: 1px solid #c9c9c9;
+      color: #222222;
+      padding: 0.8rem 0;
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      transition: var(--transition);
+      border-radius: 0;
+    }
+
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-bottom-color: var(--gold);
+      box-shadow: none;
+    }
+
+    .form-select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23A58133'%3E%3Cpath d='M7 10l5 5 5-5H7z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0 center;
+      background-size: 1.5rem;
+      padding-right: 3rem;
+    }
+
+    .form-select option {
+      background-color: #ffffff;
+      color: #222222;
+    }
+
+    .form-textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .res-btn-container {
+      grid-column: span 2;
+      display: flex;
+      justify-content: center;
+      margin-top: 1.5rem;
+    }
+
+    .res-submit-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      background-color: var(--gold);
+      color: #ffffff;
+      border: none;
+      padding: 1.1rem 3rem;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: none;
+      border-radius: 0;
+    }
+
+    .res-submit-btn:hover {
+      background-color: var(--gold-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(165, 129, 51, 0.15);
+    }
+
+    .res-submit-btn svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+
+    /* ==========================================
+       12. GUEST REVIEWS
+       ========================================== */
+    .reviews {
+      padding: 8rem 2rem;
+      background-color: #fcfbf9;
+      border-top: 1px solid #e5e5e5;
+    }
+
+    .reviews-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 3rem;
+    }
+
+    .review-card {
+      border: 1px solid #e5e5e5;
+      background-color: #ffffff;
+      padding: 3rem;
+      position: relative;
+      transition: var(--transition);
+      border-radius: 0;
+    }
+
+    .review-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+      border-color: var(--gold);
+    }
+
+    .review-rating {
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      display: flex;
+      gap: 0.25rem;
+    }
+
+    .review-rating svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+
+    .review-text {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      line-height: 1.6;
+      font-style: italic;
+      color: #333333;
+      margin-bottom: 2rem;
+      min-height: 100px;
+    }
+
+    .review-author {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .review-author-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .review-author-name {
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+
+    .review-author-city {
+      font-size: 0.8rem;
+      color: #666666;
+      margin-top: 2px;
+    }
+
+    /* ==========================================
+       13. FOOTER
+       ========================================== */
+    .footer {
+      background-color: var(--black);
+      color: var(--champagne);
+      padding: 6rem 2rem 2rem;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .footer-grid {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 4rem;
+      margin-bottom: 5rem;
+    }
+
+    .footer-col {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .footer-col-title {
+      font-family: var(--font-serif);
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 2rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      position: relative;
+      padding-bottom: 0.5rem;
+    }
+
+    .footer-col-title::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 50px;
+      height: 1px;
+      background-color: var(--gold);
+    }
+
+    .footer-logo {
+      font-family: var(--font-serif);
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--champagne);
+      line-height: 1.1;
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-hotel-ref {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-about-text {
+      font-size: 0.9rem;
+      opacity: 0.75;
+      font-weight: 300;
+      line-height: 1.8;
+      margin-bottom: 2rem;
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 1.2rem;
+    }
+
+    .social-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border: 1px solid rgba(201, 168, 76, 0.3);
+      color: var(--champagne);
+      transition: var(--transition);
+    }
+
+    .social-icon:hover {
+      color: var(--black);
+      background-color: var(--gold);
+      border-color: var(--gold);
+      transform: translateY(-3px);
+    }
+
+    .social-icon svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+
+    .footer-contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      font-size: 0.95rem;
+      font-weight: 300;
+      opacity: 0.85;
+    }
+
+    .footer-contact-item strong {
+      color: var(--gold);
+      font-weight: 500;
+    }
+
+    .footer-contact-item svg {
+      width: 20px;
+      height: 20px;
+      fill: var(--gold);
+      margin-top: 3px;
+      flex-shrink: 0;
+    }
+
+    .footer-map-container {
+      width: 100%;
+      height: 250px;
+      border: 1px solid var(--border-color);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .footer-map-container iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      filter: grayscale(1) invert(0.9) contrast(1.2);
+    }
+
+    .footer-bottom {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(201, 168, 76, 0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      opacity: 0.6;
+      font-weight: 300;
+      letter-spacing: 1px;
+    }
+
+    /* ==========================================
+       14. RESPONSIVE DESIGN (MEDIA QUERIES)
+       ========================================== */
+    @media (max-width: 1200px) {
+      .hero-title {
+        font-size: 4.5rem;
+      }
+      .about-container {
+        gap: 3rem;
+      }
+      .chef-container {
+        gap: 3rem;
+      }
+      .gallery-grid {
+        grid-template-columns: repeat(3, 1fr);
+        grid-auto-rows: 220px;
+      }
+      .gallery-item.span-both {
+        grid-column: span 2;
+        grid-row: span 2;
+      }
+    }
+
+    @media (max-width: 992px) {
+      .top-bar {
+        flex-direction: column;
+        gap: 0.5rem;
+        padding: 0.75rem 1rem;
+        text-align: center;
+      }
+      .top-bar-contact {
+        flex-direction: column;
+        gap: 0.25rem;
+      }
+      .navbar {
+        padding: 1rem;
+      }
+      .nav-menu {
+        position: fixed;
+        top: 100px; /* Accommodate navigation + topbar height adjustments */
+        left: -100%;
+        width: 100%;
+        height: calc(100vh - 100px);
+        background-color: var(--black);
+        border-top: 1px solid var(--border-color);
+        flex-direction: column;
+        justify-content: center;
+        gap: 2.5rem;
+        transition: 0.5s ease-in-out;
+        z-index: 999;
+      }
+      .nav-menu.active {
+        left: 0;
+      }
+      .hamburger {
+        display: block;
+      }
+      .experience-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      .about-container {
+        grid-template-columns: 1fr;
+        gap: 4rem;
+      }
+      .about-story {
+        padding-right: 0;
+      }
+      .menu-pane {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+      .chef-container {
+        grid-template-columns: 1fr;
+        gap: 4rem;
+      }
+      .chef-info {
+        padding-left: 0;
+      }
+      .chef-img img {
+        height: 450px;
+      }
+      .reviews-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero-title {
+        font-size: 3.5rem;
+      }
+      .hero-title span {
+        font-size: 1.4rem;
+        letter-spacing: 5px;
+      }
+      .hero-tagline {
+        font-size: 1.1rem;
+        margin-bottom: 2.5rem;
+      }
+      .hero-ctas {
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        max-width: 320px;
+        margin: 0 auto;
+      }
+      .hero-ctas .btn {
+        width: 100%;
+        text-align: center;
+      }
+      .section-title {
+        font-size: 2.4rem;
+      }
+      .about-story-title {
+        font-size: 2.8rem;
+      }
+      .res-wrapper {
+        padding: 2.5rem 1.5rem;
+      }
+      .res-form {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+      .form-group.full-width {
+        grid-column: span 1;
+      }
+      .res-btn-container {
+        grid-column: span 1;
+      }
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-auto-rows: 180px;
+      }
+      .gallery-item.span-h2,
+      .gallery-item.span-both {
+        grid-column: span 2;
+      }
+      .gallery-item.span-v2,
+      .gallery-item.span-both {
+        grid-row: span 1;
+      }
+      .footer-bottom {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-title {
+        font-size: 2.8rem;
+      }
+      .gallery-grid {
+        grid-template-columns: 1fr;
+        grid-auto-rows: 240px;
+      }
+      .gallery-item.span-h2,
+      .gallery-item.span-both {
+        grid-column: span 1;
+      }
+      .gallery-item.span-v2,
+      .gallery-item.span-both {
+        grid-row: span 1;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==========================================
+     1. TOP BAR
+     ========================================== -->
+  <div class="top-bar">
+    <div class="top-bar-contact">
+      <a href="tel:+919876543210">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+          <path d="M6.62 10.79a15.053 15.053 0 0 0 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+        </svg>
+        +91 98765 43210
+      </a>
+      <a href="mailto:dining@grandspicehotel.com">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="currentColor">
+          <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+        </svg>
+        dining@grandspicehotel.com
+      </a>
+    </div>
+    <div class="top-bar-timings">
+      Breakfast 7:00 AM – 10:30 AM | Lunch 12:30 PM – 3:30 PM | Dinner 7:00 PM – 11:00 PM
+    </div>
+  </div>
+
+  <!-- ==========================================
+     2. STICKY NAVBAR
+     ========================================== -->
+  <header class="main-header">
+    <div class="navbar">
+      <a href="#" class="nav-logo">
+        <span class="hotel-name">The Grand Spice Hotel</span>
+        <span class="restaurant-name">Saffron</span>
+      </a>
+
+      <nav class="nav-menu" id="navMenu">
+        <a href="#" class="nav-link active">Home</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#menu" class="nav-link">Menu</a>
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#gallery" class="nav-link">Gallery</a>
+        <a href="#reviews" class="nav-link">Reviews</a>
+        <a href="#reserve" class="nav-btn">Reserve</a>
+      </nav>
+
+      <button class="hamburger" id="hamburgerBtn" aria-label="Toggle Navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==========================================
+     3. HERO SECTION
+     ========================================== -->
+  <section class="hero" id="home">
+    <div class="hero-parallax-bg"></div>
+    <div class="hero-content">
+      <div class="hero-hotel-logo">The Grand Spice Hotel</div>
+      <h1 class="hero-title">
+        SAFFRON
+        <span>The Grand Dining Experience</span>
+      </h1>
+      <p class="hero-tagline">Where Every Meal is a Celebration</p>
+      <div class="hero-ctas">
+        <a href="#menu" class="btn btn-gold">Explore Menu</a>
+        <a href="#reserve" class="btn btn-outline">Reserve Your Table</a>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+     4. EXPERIENCE BANNER
+     ========================================== -->
+  <section class="experience-banner" id="experience">
+    <div class="experience-grid">
+      <!-- Card 1 -->
+      <div class="exp-card fade-in-section">
+        <div class="exp-icon">
+          <!-- Fine Dining Ambience SVG -->
+          <svg viewBox="0 0 64 64">
+            <path d="M32 2C15.4 2 2 15.4 2 32s13.4 30 30 30 30-13.4 30-30S48.6 2 32 2zm0 56C17.7 58 6 46.3 6 32S17.7 6 32 6s26 11.7 26 26-11.7 26-26 26z"/>
+            <path d="M32 14c-1.1 0-2 .9-2 2v6c0 1.1.9 2 2 2s2-.9 2-2v-6c0-1.1-.9-2-2-2zm0 28c-1.1 0-2 .9-2 2v6c0 1.1.9 2 2 2s2-.9 2-2v-6c0-1.1-.9-2-2-2zm-14-14c0-1.1-.9-2-2-2h-6c-1.1 0-2 .9-2 2s.9 2 2 2h6c1.1 0 2-.9 2-2zm28 0c0-1.1-.9-2-2-2h-6c-1.1 0-2 .9-2 2s.9 2 2 2h6c1.1 0 2-.9 2-2zm-22.1-9.9c-.8-.8-2-.8-2.8 0l-4.2 4.2c-.8.8-.8 2 0 2.8.8.8 2 .8 2.8 0l4.2-4.2c.8-.8.8-2 0-2.8zm22.6 22.6c-.8-.8-2-.8-2.8 0l-4.2 4.2c-.8.8-.8 2 0 2.8.8.8 2 .8 2.8 0l4.2-4.2c.8-.8.8-2 0-2.8z"/>
+          </svg>
+        </div>
+        <h3 class="exp-title">Fine Dining Ambience</h3>
+        <p class="exp-desc">Immerse yourself in a sophisticated gold and rich champagne setting, meticulously crafted to elevate your sensory journey in Bandra West.</p>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="exp-card fade-in-section">
+        <div class="exp-icon">
+          <!-- Award-Winning Chefs SVG -->
+          <svg viewBox="0 0 64 64">
+            <path d="M32 2A15 15 0 0 0 17 17c0 7.2 5.1 13.2 12 14.7V40H20a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h24a2 2 0 0 0 2-2V42a2 2 0 0 0-2-2H35v-8.3c6.9-1.5 12-7.5 12-14.7A15 15 0 0 0 32 2zm10 56H22V44h20v14zm-10-28a11 11 0 1 1 0-22 11 11 0 0 1 0 22z"/>
+          </svg>
+        </div>
+        <h3 class="exp-title">Award-Winning Chefs</h3>
+        <p class="exp-desc">Led by our renowned master chefs, Saffron orchestrates a symphony of Indian heritage dishes made with globally sourced, fresh ingredients.</p>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="exp-card fade-in-section">
+        <div class="exp-icon">
+          <!-- Curated Wine & Spirits SVG -->
+          <svg viewBox="0 0 64 64">
+            <path d="M48 6H16a2 2 0 0 0-2 2v10c0 8.3 5.4 15.4 13 17.5V54H18v4h28v-4H37V35.5c7.6-2.1 13-9.2 13-17.5V8a2 2 0 0 0-2-2zM18 10h28v4H18v-4zm14 21c-6.6 0-12-5.4-12-12V18h24v1c0 6.6-5.4 12-12 12z"/>
+          </svg>
+        </div>
+        <h3 class="exp-title">Curated Wine & Spirits</h3>
+        <p class="exp-desc">Enhance your meals with our handpicked collection of premium global wines, craft mocktails, and rare spirits curated by expert mixologists.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+     5. ABOUT THE RESTAURANT
+     ========================================== -->
+  <section class="about" id="about">
+    <div class="about-container">
+      <div class="about-story fade-in-section">
+        <span class="about-tag">Since 2012</span>
+        <h2 class="about-story-title">A Heritage of Indian Culinary Excellence</h2>
+        <div class="about-divider"></div>
+        <p class="about-p highlight">
+          "At Saffron, we believe that food is not merely nourishment, but a celebrate-worthy narrative of culture, spice, and unmatched hospitality."
+        </p>
+        <p class="about-p">
+          Saffron - The Grand Dining Experience, nestles in the heart of Bandra West, Mumbai, within the majestic corridors of The Grand Spice Hotel. Over the past decade, we have established ourselves as the premier destination for discerning gourmands who seek authentic Indian heritage recipes infused with contemporary innovation.
+        </p>
+        <p class="about-p">
+          From the slow-simmered Awadhi gravies cooked in copper vessels to charcoal-charred kebabs and refreshing coastal curries inspired by the Arabian Sea, every bite showcases the depth and magic of Indian culinary traditions. Guided by our philosophy of "Atithi Devo Bhava", we welcome you to experience a culinary celebration like no other.
+        </p>
+      </div>
+      <div class="about-img-wrapper fade-in-section">
+        <div class="about-img">
+          <img src="assets/culinary_artistry.png" alt="Chef plating Indian food with saffron garnishes">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+     6. MENU SECTION (TAB-BASED)
+     ========================================== -->
+  <section class="menu-section" id="menu">
+    <h2 class="section-title">The Culinary Canvas</h2>
+    <span class="section-subtitle">Our Curated Offerings</span>
+
+    <!-- Menu Tabs -->
+    <div class="menu-tabs">
+      <button class="menu-tab active" data-tab="breakfast">Breakfast Buffet</button>
+      <button class="menu-tab" data-tab="starters">Starters</button>
+      <button class="menu-tab" data-tab="mains">Main Course</button>
+      <button class="menu-tab" data-tab="desserts">Desserts</button>
+      <button class="menu-tab" data-tab="beverages">Beverages & Mocktails</button>
+    </div>
+
+    <!-- Menu Content Panes -->
+    <div class="menu-content">
+      
+      <!-- Breakfast Buffet Pane -->
+      <div class="menu-pane active" id="breakfast">
+        <div class="menu-item">
+          <div class="menu-item-header">
+            <div class="menu-item-name-box">
+              <span class="menu-item-name">Saffron Signature Dosa</span>
+              <span class="chef-badge">Chef's Special</span>
+            </div>
+            <span class="menu-item-price">₹350</span>
+          </div>
+          <p class="menu-item-desc">Crisp fermented rice and lentil crepe layered with saffron-infused spiced potato mash. Served alongside organic coconut chutneys and spiced sambar.</p>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-header">
+            <div class="menu-item-name-box">
+              <span class="menu-item-name">Truffled Scrambled Eggs</span>
+            </div>
+            <span class="menu-item-price">₹450</span>
+          </div>
+          <p class="menu-item-desc">Soft, creamy farm-fresh organic eggs whisked with aromatic black truffle oil, served on a thick slice of freshly toasted artisanal brioche bread.</p>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-header">
+            <div class="menu-item-name-box">
+              <span class="menu-item-name">Fluffy Idli Steamed Platter</span>
+            </div>
+            <span class="menu-item-price">₹300</span>
+          </div>
+          <p class="menu-item-desc">Melt-in-your-mouth steamed rice cakes smeared with pure cow ghee and gun-powder podi spice. Served with hot tomato-onion chutney.</p>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-header">
+            <div class="menu-item-name-box">
+              <span class="menu-item-name">Freshly Baked Viennoiserie</span>
+            </div>
+            <span class="menu-item-price">₹400</span>
+          </div>
+          <p class="menu-item-desc">An elegant basket containing a warm butter croissant, pain au chocolat, and an seasonal fruit danish, direct from the hotel's bakery.</p>
+        </div>
+      </div>
+
+      <!-- Starters Pane -->
+      <div class="menu-pane" id="starters">
+        <div class="menu-item">
+          <div class="menu-item-header">
+            <div class="menu-item-name-box">
+              <span class="menu-item-name">Melt-in-mouth Galouti Kebab</span>
+              <span class="chef-badge">Chef's Special</span>
+            </div>
+            <span class="menu-item-price">₹650</span>
+          </div>
+          <p class="menu-item-desc">Finely minced, smoked lamb patties infused with a secret blend of 25 Awadhi spices, pan-grilled to perfection and served on miniature pan-baked flatbread.</p>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-header">
+            <div class="menu-item-name-box">
+              <span class="menu-item-name">Saffron Paneer Tikka</span>
+            </div>
+            <span class="menu-item-price">₹550</span>
+          </div>
+          <p class="menu-item-desc">Succulent fresh cottage cheese blocks marinated in thick yoghurt, saffron strands, and hand-ground yellow chilies, roasted in our charcoal clay oven.</p>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-header">
+            <div class="menu-item-name-box">
+              <span class="menu-item-name">Bandra Koliwada Prawns</span>
+            </div>
+            <span class="menu-item-price">₹750</span>
+          </div>
+          <p class="menu-item-desc">Plump Arabian Sea prawns tossed in a fiery, garlic-heavy local Koliwada batter and deep-fried until golden and crispy. Served with mint dip.</p>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-header">
+            <div class="menu-item-name-box">
+              <span class="menu-item-name">Bhatti Ka Murgh</span>
+            </div>
+            <span class="menu-item-price">₹600</span>
+          </div>
+          <p class="menu-item-desc">Tender chicken thighs and drumsticks steeped overnight in a robust tandoori masala paste and roasted in intense charcoal heat.</p>
+        </div>
+      </div>
+
+      <!-- Main Course Pane -->
+      <div class="menu-pane" id="mains">
+        <div class="menu-item">
+          <div class="menu-item-header">
+            <div class="menu-item-name-box">
+              <span class="menu-item-name">Awadhi Nalli Nihari</span>
+              <span class="chef-badge">Chef's Special</span>
+            </div>
+            <span class="menu-item-price">₹850</span>
+          </div>
+          <p class="menu-item-desc">A velvety, slow-cooked lamb shank stew simmered overnight in a highly fragrant broth of cardamom, mace, and dry ginger. Accompanied by clay-baked Khameeri Roti.</p>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-header">
+            <div class="menu-item-name-box">
+              <span class="menu-item-name">Saffron Dum Biryani</span>
+            </div>
+            <span class="menu-item-price">₹750</span>
+          </div>
+          <p class="menu-item-desc">Long-grain aged Basmati rice layered with premium saffron strands, rose water, and choice of succulent chicken chunks or baby vegetables, slow-cooked under pressure (dum).</p>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-header">
+            <div class="menu-item-name-box">
+              <span class="menu-item-name">Paneer Khurchan</span>
+            </div>
+            <span class="menu-item-price">₹650</span>
+          </div>
+          <p class="menu-item-desc">Shredded charcoal-grilled paneer tossed with capsicum, vine tomatoes, green chilies, and hand-crushed dry fenugreek leaves on an iron griddle.</p>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-header">
+            <div class="menu-item-name-box">
+              <span class="menu-item-name">Coastal Fish Curry</span>
+            </div>
+            <span class="menu-item-price">₹800</span>
+          </div>
+          <p class="menu-item-desc">Fresh catch of the day simmered in a luscious curry of fresh coconut milk, tangy tamarind, green chilies, and coastal spices.</p>
+        </div>
+      </div>
+
+      <!-- Desserts Pane -->
+      <div class="menu-pane" id="desserts">
+        <div class="menu-item">
+          <div class="menu-item-header">
+            <div class="menu-item-name-box">
+              <span class="menu-item-name">Royal Shahi Tukda</span>
+              <span class="chef-badge">Chef's Special</span>
+            </div>
+            <span class="menu-item-price">₹350</span>
+          </div>
+          <p class="menu-item-desc">Golden crisp bread ghee-fried and soaked in a warm, thick cardamom and saffron rabri syrup. Embellished with pure silver leaf and toasted pistachios.</p>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-header">
+            <div class="menu-item-name-box">
+              <span class="menu-item-name">Elaneer Payasam</span>
+            </div>
+            <span class="menu-item-price">₹300</span>
+          </div>
+          <p class="menu-item-desc">A light, refreshing South Indian cold pudding prepared with soft tender coconut pulp, coconut milk, cardamom powder, and condensed organic milk.</p>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-header">
+            <div class="menu-item-name-box">
+              <span class="menu-item-name">Saffron Pistachio Kulfi Falooda</span>
+            </div>
+            <span class="menu-item-price">₹350</span>
+          </div>
+          <p class="menu-item-desc">Traditional dense Indian ice cream infused with Kashmiri saffron and pistachio nuts, served on a bed of rose syrup, soaked basil seeds, and cornstarch vermicelli.</p>
+        </div>
+      </div>
+
+      <!-- Beverages & Mocktails Pane -->
+      <div class="menu-pane" id="beverages">
+        <div class="menu-item">
+          <div class="menu-item-header">
+            <div class="menu-item-name-box">
+              <span class="menu-item-name">Saffron Sunset Mocktail</span>
+              <span class="chef-badge">Chef's Special</span>
+            </div>
+            <span class="menu-item-price">₹250</span>
+          </div>
+          <p class="menu-item-desc">A refreshing blend of fresh orange juice, lime juice, in-house saffron sugar syrup, topped with effervescent ginger ale and fresh mint leaves.</p>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-header">
+            <div class="menu-item-name-box">
+              <span class="menu-item-name">Traditional Kokum Sherbet</span>
+            </div>
+            <span class="menu-item-price">₹200</span>
+          </div>
+          <p class="menu-item-desc">A cooling local digestif drink prepared from dried sour kokum skins, sweetened with rock candy, and spiced with freshly roasted, ground cumin seeds.</p>
+        </div>
+
+        <div class="menu-item">
+          <div class="menu-item-header">
+            <div class="menu-item-name-box">
+              <span class="menu-item-name">Bandra Sea Breeze</span>
+            </div>
+            <span class="menu-item-price">₹250</span>
+          </div>
+          <p class="menu-item-desc">A beautiful blue layer of sweet lychee juice, fresh lime, and blue curacao syrup topped with mineral sparkling water. Served chilled over crushed ice.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==========================================
+     7. PRIVATE DINING & EVENTS
+     ========================================== -->
+  <section class="private-events">
+    <div class="private-container fade-in-section">
+      <h2 class="private-title">Private Dining & Bespoke Events</h2>
+      <p class="private-p">
+        Whether you are planning an intimate anniversary dinner, a corporate luncheon, a milestone birthday party, or a grand wedding reception, Saffron’s luxurious private dining chambers and the hotel's expansive banquet halls offer the perfect setting. Our culinary team will craft a custom menu to make your milestone unforgettable.
+      </p>
+      <a href="https://wa.me/919876543210?text=I'd%20like%20to%20enquire%20about%20Private%20Dining%20and%20Bespoke%20Events%20at%20Saffron%20Restaurant" target="_blank" class="whatsapp-btn">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+          <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.457L0 24zm6.59-3.57c1.594.945 3.193 1.488 4.966 1.49 5.518.003 10.007-4.48 10.01-9.996.002-2.673-1.037-5.187-2.926-7.078-1.889-1.891-4.398-2.934-7.076-2.936-5.524 0-10.014 4.483-10.017 10.002-.001 1.897.502 3.5 1.461 5.127l-.988 3.606 3.7-.968h-.136zm10.974-6.852c-.3-.15-1.77-.874-2.045-.974-.275-.1-.475-.15-.675.15-.2.3-.775.974-.95 1.174-.175.2-.35.225-.65.075-.3-.15-1.263-.465-2.407-1.485-.89-.793-1.49-1.773-1.665-2.073-.175-.3-.018-.462.13-.61.135-.133.3-.35.45-.525.15-.175.2-.3.3-.5s.05-.375-.025-.525C9.28 7.425 8.78 6.2 8.575 5.713c-.2-.48-.4-.415-.55-.423-.142-.007-.305-.008-.468-.008-.162 0-.427.06-.65.3-.224.24-.854.835-.854 2.035 0 1.2 1.05 2.19 1.173 2.378.125.188 2.062 3.148 4.996 4.413.698.3 1.243.48 1.667.615.7.223 1.34.192 1.845.117.563-.083 1.77-.724 2.02-1.385.25-.66.25-1.226.175-1.385-.075-.16-.275-.26-.575-.41z"/>
+        </svg>
+        Enquire Now Via WhatsApp
+      </a>
+    </div>
+  </section>
+
+  <!-- ==========================================
+     8. GALLERY SECTION (MASONRY GRID)
+     ========================================== -->
+  <section class="gallery" id="gallery">
+    <h2 class="section-title">The Gallery</h2>
+    <span class="section-subtitle">A Visual Feast</span>
+
+    <div class="gallery-grid">
+      <!-- Item 1 -->
+      <div class="gallery-item span-h2 fade-in-section">
+        <img src="assets/butter_chicken.png" alt="Plated butter chicken in copper bowl">
+        <div class="gallery-overlay">
+          <h4 class="gallery-item-title">Signature Butter Chicken</h4>
+          <span class="gallery-item-category">Mains / Plating</span>
+        </div>
+      </div>
+
+      <!-- Item 2 -->
+      <div class="gallery-item span-v2 fade-in-section">
+        <img src="assets/luxury_ambience.png" alt="Saffron restaurant dining hall with crystal chandeliers">
+        <div class="gallery-overlay">
+          <h4 class="gallery-item-title">Luxury Ambience</h4>
+          <span class="gallery-item-category">Restaurant Interiors</span>
+        </div>
+      </div>
+
+      <!-- Item 3 -->
+      <div class="gallery-item fade-in-section">
+        <img src="assets/mocktail_bar.png" alt="Mixologist shaking drinks at modern bar counter">
+        <div class="gallery-overlay">
+          <h4 class="gallery-item-title">Mocktail Bar</h4>
+          <span class="gallery-item-category">Bar & Spirits</span>
+        </div>
+      </div>
+
+      <!-- Item 4 -->
+      <div class="gallery-item fade-in-section">
+        <img src="assets/plated_biryani.png" alt="Saffron dum biryani plating closeup">
+        <div class="gallery-overlay">
+          <h4 class="gallery-item-title">Biryani Artistry</h4>
+          <span class="gallery-item-category">Culinary / Mains</span>
+        </div>
+      </div>
+
+      <!-- Item 5 -->
+      <div class="gallery-item span-h2 fade-in-section">
+        <img src="assets/chef_table_platter.png" alt="Grand Chef's platter of kebabs">
+        <div class="gallery-overlay">
+          <h4 class="gallery-item-title">Kebab Platter</h4>
+          <span class="gallery-item-category">Starters / Plating</span>
+        </div>
+      </div>
+
+      <!-- Item 6 -->
+      <div class="gallery-item fade-in-section">
+        <img src="assets/exquisite_desserts.png" alt="Saffron shahi tukda presentation">
+        <div class="gallery-overlay">
+          <h4 class="gallery-item-title">Shahi Tukda</h4>
+          <span class="gallery-item-category">Desserts / Sweets</span>
+        </div>
+      </div>
+
+      <!-- Item 7 -->
+      <div class="gallery-item fade-in-section">
+        <img src="assets/wine_cellar.png" alt="Hand selecting wine from rack">
+        <div class="gallery-overlay">
+          <h4 class="gallery-item-title">Wine Selection</h4>
+          <span class="gallery-item-category">Wine & Spirits</span>
+        </div>
+      </div>
+
+      <!-- Item 8 -->
+      <div class="gallery-item fade-in-section">
+        <img src="assets/tandoor_mastery.png" alt="Chef baking flatbreads inside hot clay tandoor oven">
+        <div class="gallery-overlay">
+          <h4 class="gallery-item-title">Tandoor Mastery</h4>
+          <span class="gallery-item-category">Kitchen / Live Cooking</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+     9. CHEF'S TABLE SECTION
+     ========================================== -->
+  <section class="chef-table">
+    <div class="chef-container">
+      <div class="chef-img-wrapper fade-in-section">
+        <div class="chef-img">
+          <img src="assets/head_chef.png" alt="Chef Vivek Sharma in a white uniform smiling">
+        </div>
+      </div>
+      <div class="chef-info fade-in-section">
+        <span class="chef-designation">Culinary Director</span>
+        <h2 class="chef-name">Chef Vivek Sharma</h2>
+        <p class="chef-quote">
+          "Cooking is not just about combining recipes; it is about translating regional culture, spices, and childhood memories onto a plate to tell a story."
+        </p>
+        <p class="chef-p">
+          With over twenty-five years of experience spanning India's finest five-star kitchens and global Michelin-starred establishments, Chef Vivek Sharma is the culinary visionary behind Saffron. Having spent his early years studying the spices of Rajasthan and Awadh, he excels in bringing historic, forgotten recipes to life.
+        </p>
+        <p class="chef-p">
+          At Saffron, he personally oversees the selection of spices, importing pure Kashmiri saffron, organic pink salts, and local coastal masalas. His signature dishes represent a culinary dialogue between ancient techniques and clean, contemporary aesthetics.
+        </p>
+        <div class="chef-signature">Vivek Sharma</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+     10. RESERVATIONS SECTION
+     ========================================== -->
+  <section class="reservations" id="reserve">
+    <h2 class="section-title">The Reservations</h2>
+    <span class="section-subtitle">Secure Your Culinary Journey</span>
+
+    <div class="res-wrapper fade-in-section">
+      <form class="res-form" id="reservationForm">
+        
+        <!-- Name -->
+        <div class="form-group">
+          <label for="resName" class="form-label">Full Name</label>
+          <input type="text" id="resName" class="form-input" placeholder="e.g., Amit Sharma" required>
+        </div>
+
+        <!-- Phone -->
+        <div class="form-group">
+          <label for="resPhone" class="form-label">Phone Number</label>
+          <input type="tel" id="resPhone" class="form-input" placeholder="e.g., +91 98765 43210" required>
+        </div>
+
+        <!-- Email -->
+        <div class="form-group">
+          <label for="resEmail" class="form-label">Email Address</label>
+          <input type="email" id="resEmail" class="form-input" placeholder="e.g., amit@example.com" required>
+        </div>
+
+        <!-- Guests -->
+        <div class="form-group">
+          <label for="resGuests" class="form-label">Number of Guests</label>
+          <select id="resGuests" class="form-select" required>
+            <option value="" disabled selected>Select guests</option>
+            <option value="1 Guest">1 Guest</option>
+            <option value="2 Guests">2 Guests</option>
+            <option value="3 Guests">3 Guests</option>
+            <option value="4 Guests">4 Guests</option>
+            <option value="5 Guests">5 Guests</option>
+            <option value="6 Guests">6 Guests</option>
+            <option value="7 Guests">7 Guests</option>
+            <option value="8+ Guests">8+ Guests (Enquiry)</option>
+          </select>
+        </div>
+
+        <!-- Date -->
+        <div class="form-group">
+          <label for="resDate" class="form-label">Reservation Date</label>
+          <input type="date" id="resDate" class="form-input" required>
+        </div>
+
+        <!-- Time -->
+        <div class="form-group">
+          <label for="resTime" class="form-label">Preferred Time Slot</label>
+          <select id="resTime" class="form-select" required>
+            <option value="" disabled selected>Select time slot</option>
+            <optgroup label="Breakfast (7:00 AM – 10:30 AM)">
+              <option value="07:30 AM">07:30 AM</option>
+              <option value="08:30 AM">08:30 AM</option>
+              <option value="09:30 AM">09:30 AM</option>
+            </optgroup>
+            <optgroup label="Lunch (12:30 PM – 3:30 PM)">
+              <option value="01:00 PM">01:00 PM</option>
+              <option value="02:00 PM">02:00 PM</option>
+              <option value="03:00 PM">03:00 PM</option>
+            </optgroup>
+            <optgroup label="Dinner (7:00 PM – 11:00 PM)">
+              <option value="07:30 PM">07:30 PM</option>
+              <option value="08:30 PM">08:30 PM</option>
+              <option value="09:30 PM">09:30 PM</option>
+              <option value="10:00 PM">10:00 PM</option>
+            </optgroup>
+          </select>
+        </div>
+
+        <!-- Occasion -->
+        <div class="form-group">
+          <label for="resOccasion" class="form-label">Occasion</label>
+          <select id="resOccasion" class="form-select">
+            <option value="None" selected>Select occasion (optional)</option>
+            <option value="Birthday">Birthday Celebration</option>
+            <option value="Anniversary">Anniversary Dinner</option>
+            <option value="Business Dinner">Business Dinner</option>
+            <option value="Other">Other Occasion</option>
+          </select>
+        </div>
+
+        <!-- Special Requests -->
+        <div class="form-group full-width">
+          <label for="resRequests" class="form-label">Special Requests / Dietary Restrictions</label>
+          <textarea id="resRequests" class="form-textarea" placeholder="e.g., Eggless food, wheelchair access, window seat request..."></textarea>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="res-btn-container">
+          <button type="submit" class="res-submit-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.457L0 24zm6.59-3.57c1.594.945 3.193 1.488 4.966 1.49 5.518.003 10.007-4.48 10.01-9.996.002-2.673-1.037-5.187-2.926-7.078-1.889-1.891-4.398-2.934-7.076-2.936-5.524 0-10.014 4.483-10.017 10.002-.001 1.897.502 3.5 1.461 5.127l-.988 3.606 3.7-.968h-.136zm10.974-6.852c-.3-.15-1.77-.874-2.045-.974-.275-.1-.475-.15-.675.15-.2.3-.775.974-.95 1.174-.175.2-.35.225-.65.075-.3-.15-1.263-.465-2.407-1.485-.89-.793-1.49-1.773-1.665-2.073-.175-.3-.018-.462.13-.61.135-.133.3-.35.45-.525.15-.175.2-.3.3-.5s.05-.375-.025-.525C9.28 7.425 8.78 6.2 8.575 5.713c-.2-.48-.4-.415-.55-.423-.142-.007-.305-.008-.468-.008-.162 0-.427.06-.65.3-.224.24-.854.835-.854 2.035 0 1.2 1.05 2.19 1.173 2.378.125.188 2.062 3.148 4.996 4.413.698.3 1.243.48 1.667.615.7.223 1.34.192 1.845.117.563-.083 1.77-.724 2.02-1.385.25-.66.25-1.226.175-1.385-.075-.16-.275-.26-.575-.41z"/>
+            </svg>
+            Reserve via WhatsApp
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </section>
+
+  <!-- ==========================================
+     11. GUEST REVIEWS
+     ========================================== -->
+  <section class="reviews" id="reviews">
+    <h2 class="section-title">Reviews</h2>
+    <span class="section-subtitle">What Our Guests Say</span>
+
+    <div class="reviews-grid">
+      <!-- Card 1 -->
+      <div class="review-card fade-in-section">
+        <div class="review-rating">
+          <!-- 5 Stars -->
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        </div>
+        <p class="review-text">
+          "The Galouti Kebabs were absolute magic! Saffron truly captures the spirit of heritage Awadhi cuisine in Bandra West. Will definitely visit again for family celebrations."
+        </p>
+        <div class="review-author">
+          <div class="review-author-info">
+            <span class="review-author-name">Rajesh Kumar</span>
+            <span class="review-author-city">Mumbai</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="review-card fade-in-section">
+        <div class="review-rating">
+          <!-- 5 Stars -->
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        </div>
+        <p class="review-text">
+          "The dining ambiance is incredibly luxury and calming. We had our corporate lunch here, and the coastal fish curry along with Saffron Sunset mocktail was outstanding."
+        </p>
+        <div class="review-author">
+          <div class="review-author-info">
+            <span class="review-author-name">Priya Mehta</span>
+            <span class="review-author-city">Pune</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="review-card fade-in-section">
+        <div class="review-rating">
+          <!-- 5 Stars -->
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        </div>
+        <p class="review-text">
+          "One of the best premium dining experiences I've had in India. The Shahi Tukda is beautifully crafted. Excellent service from The Grand Spice Hotel staff."
+        </p>
+        <div class="review-author">
+          <div class="review-author-info">
+            <span class="review-author-name">David Lawson</span>
+            <span class="review-author-city">London</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="review-card fade-in-section">
+        <div class="review-rating">
+          <!-- 5 Stars -->
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        </div>
+        <p class="review-text">
+          "Chef Vivek's Dum Biryani is absolutely exquisite. Cooked with high precision, the long basmati rice has a wonderful aroma of real saffron. Brilliant experience!"
+        </p>
+        <div class="review-author">
+          <div class="review-author-info">
+            <span class="review-author-name">Anjali Singh</span>
+            <span class="review-author-city">Delhi</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+     12. FOOTER
+     ========================================== -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <!-- About / Socials -->
+      <div class="footer-col">
+        <h3 class="footer-logo">Saffron</h3>
+        <span class="footer-hotel-ref">The Grand Spice Hotel</span>
+        <p class="footer-about-text">
+          Where historic Indian recipes meet sophisticated culinary innovation. Experience luxury dining in the heart of Bandra West, Mumbai.
+        </p>
+        <div class="footer-socials">
+          <!-- Instagram -->
+          <a href="#" class="social-icon" aria-label="Instagram">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/>
+            </svg>
+          </a>
+          <!-- Facebook -->
+          <a href="#" class="social-icon" aria-label="Facebook">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c4.56-.93 8-4.96 8-9.75z"/>
+            </svg>
+          </a>
+          <!-- TripAdvisor -->
+          <a href="#" class="social-icon" aria-label="TripAdvisor">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm1 15.5h-2v-2h2v2zm0-4h-2v-6h2v6z"/>
+            </svg>
+          </a>
+          <!-- Zomato -->
+          <a href="#" class="social-icon" aria-label="Zomato">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.66 0 3-1.34 3-3 0-.07 0-.13-.01-.2 2.65 1.43 4.51 4.19 4.81 7.41l-2.9 2.18c-.28.21-.45.54-.45.89v2.13z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Contact Info -->
+      <div class="footer-col">
+        <h3 class="footer-col-title">Location & Contact</h3>
+        <div class="footer-contact-item">
+          <!-- Pin Icon -->
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+          </svg>
+          <div>
+            <strong>Saffron Restaurant</strong><br>
+            The Grand Spice Hotel, Ground Floor,<br>
+            Bandra West, Mumbai, Maharashtra 400050,<br>
+            India
+          </div>
+        </div>
+
+        <div class="footer-contact-item">
+          <!-- Phone Icon -->
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M6.62 10.79a15.053 15.053 0 0 0 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+          </svg>
+          <div>
+            <strong>Phone:</strong> <a href="tel:+919876543210">+91 98765 43210</a>
+          </div>
+        </div>
+
+        <div class="footer-contact-item">
+          <!-- Envelope Icon -->
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+          </svg>
+          <div>
+            <strong>Email:</strong> <a href="mailto:dining@grandspicehotel.com">dining@grandspicehotel.com</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Maps Placeholder -->
+      <div class="footer-col">
+        <h3 class="footer-col-title">Find Us</h3>
+        <div class="footer-map-container">
+          <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3771.8039644026367!2d72.82582841489728!3d19.0283087871169!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7cec1b439c2db%3A0xe21d4abff9cfdf4d!2sBandra%20West%2C%20Mumbai%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1623719080512!5m2!1sen!2sin" 
+            allowfullscreen="" 
+            loading="lazy" 
+            title="Google Maps Location of Saffron Restaurant, Bandra West, Mumbai">
+          </iframe>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div>&copy; 2026 The Grand Spice Hotel. All Rights Reserved.</div>
+      <div>Saffron — The Grand Dining Experience | Bandra West, Mumbai</div>
+    </div>
+  </footer>
+
+  <!-- ==========================================
+     13. JAVASCRIPT (NAVBAR, TABS, ANIMATION, SUBMIT)
+     ========================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+      // --- MOBILE HAMBURGER MENU ---
+      const hamburgerBtn = document.getElementById('hamburgerBtn');
+      const navMenu = document.getElementById('navMenu');
+      const navLinks = document.querySelectorAll('.nav-link, .nav-btn');
+
+      hamburgerBtn.addEventListener('click', () => {
+        hamburgerBtn.classList.toggle('active');
+        navMenu.classList.toggle('active');
+      });
+
+      // Close mobile menu on clicking any navigation link
+      navLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          hamburgerBtn.classList.remove('active');
+          navMenu.classList.remove('active');
+        });
+      });
+
+      // --- STICKY NAV ACTIVE STATE LINK UPDATES ---
+      const sections = document.querySelectorAll('section');
+      const headerElement = document.querySelector('.main-header');
+      window.addEventListener('scroll', () => {
+        // Toggle header scrolled styling
+        if (window.scrollY > 50) {
+          headerElement.classList.add('scrolled');
+        } else {
+          headerElement.classList.remove('scrolled');
+        }
+
+        let current = '';
+        sections.forEach(section => {
+          const sectionTop = section.offsetTop;
+          const sectionHeight = section.clientHeight;
+          if (pageYOffset >= (sectionTop - 200)) {
+            current = section.getAttribute('id');
+          }
+        });
+
+        navLinks.forEach(link => {
+          link.classList.remove('active');
+          if (link.getAttribute('href') === `#${current}`) {
+            link.classList.add('active');
+          }
+        });
+      });
+
+      // --- TAB-BASED MENU INTERACTIVITY ---
+      const menuTabs = document.querySelectorAll('.menu-tab');
+      const menuPanes = document.querySelectorAll('.menu-pane');
+
+      menuTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          const targetTab = tab.getAttribute('data-tab');
+
+          // Update active tab styling
+          menuTabs.forEach(t => t.classList.remove('active'));
+          tab.classList.add('active');
+
+          // Update visible menu pane
+          menuPanes.forEach(pane => {
+            pane.classList.remove('active');
+            if (pane.getAttribute('id') === targetTab) {
+              pane.classList.add('active');
+            }
+          });
+        });
+      });
+
+      // --- SCROLL-TRIGGERED FADE-IN ANIMATIONS (INTERSECTION OBSERVER) ---
+      const fadeSections = document.querySelectorAll('.fade-in-section');
+      
+      const observerOptions = {
+        root: null,
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+      };
+
+      const observer = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target); // Trigger only once
+          }
+        });
+      }, observerOptions);
+
+      fadeSections.forEach(section => {
+        observer.observe(section);
+      });
+
+      // --- RESERVATION FORM SUBMIT VIA WHATSAPP ---
+      const resForm = document.getElementById('reservationForm');
+      
+      resForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        // Extract input values
+        const name = document.getElementById('resName').value.trim();
+        const phone = document.getElementById('resPhone').value.trim();
+        const email = document.getElementById('resEmail').value.trim();
+        const guests = document.getElementById('resGuests').value;
+        const date = document.getElementById('resDate').value;
+        const time = document.getElementById('resTime').value;
+        const occasion = document.getElementById('resOccasion').value;
+        const requests = document.getElementById('resRequests').value.trim();
+
+        // Construct message
+        let waMessage = `I'd like to reserve a table at Saffron Restaurant.\n\n`;
+        waMessage += `*Name:* ${name}\n`;
+        waMessage += `*Phone:* ${phone}\n`;
+        waMessage += `*Email:* ${email}\n`;
+        waMessage += `*Guests:* ${guests}\n`;
+        waMessage += `*Date:* ${date}\n`;
+        waMessage += `*Time:* ${time}\n`;
+        if (occasion && occasion !== 'None') {
+          waMessage += `*Occasion:* ${occasion}\n`;
+        }
+        if (requests) {
+          waMessage += `*Special Requests:* ${requests}\n`;
+        }
+
+        // Format to URL-safe string
+        const encodedMessage = encodeURIComponent(waMessage);
+
+        // Redirect to WhatsApp Link
+        const whatsappUrl = `https://wa.me/919876543210?text=${encodedMessage}`;
+        window.open(whatsappUrl, '_blank');
+      });
+
+      // Set date input min attribute to today's date to prevent past bookings
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('resDate').setAttribute('min', today);
+    });
+  </script>
+</body>
+</html>
